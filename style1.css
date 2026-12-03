@@ -1,3 +1,6 @@
+/* =====================================================
+   1. RESET + BASE
+   ===================================================== */
 * {
   margin: 0;
   padding: 0;
@@ -5,11 +8,16 @@
   font-family: Arial, sans-serif;
 }
 
-html, body {
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+}
+
+body {
   line-height: 1.6;
   color: #333;
-  overflow-x: hidden;
   width: 100%;
+  overflow-x: hidden;
 }
 
 img {
@@ -17,79 +25,137 @@ img {
   height: auto;
 }
 
-/* Header */
-header {
-  background: #111;
-  color: #fff;
-  padding: 15px 50px;
+section {
+  padding: 60px 50px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #00adb5;
+}
+
+h3 {
+  margin-bottom: 20px;
+  color: #5f91fe;
+}
+
+
+/* =====================================================
+   2. NAVBAR  (purano header / nav a rule bad deya hoyeche)
+   ===================================================== */
+.navbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
+  padding: 12px 50px;
+  background: #111;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
 }
 
-header h1 {
-  font-size: 22px;
-}
-
-nav a {
-  color: white;
-  margin-left: 20px;
+/* Logo (chobi + nam) */
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 
-nav a:hover {
-  color: #00adb5;
+.navbar .logo img {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #25aeb0;
 }
 
-nav a.active {
-  color: #00adb5;
-  border-bottom: 2px solid #00adb5;
-  padding-bottom: 2px;
+/* Tabs */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
 }
 
-/* Hero */
+.nav-links a {
+  display: block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+  background: rgba(37, 174, 176, 0.18);
+  color: #25aeb0;
+  transform: translateY(-2px);
+}
+
+.nav-links a.active {
+  background: #25aeb0;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(37, 174, 176, 0.4);
+}
+
+/* Hamburger button (desktop e lukano) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 42px;
+  height: 42px;
+  padding: 10px;
+  background: transparent;
+  border: 2px solid #25aeb0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+
+/* =====================================================
+   3. HERO
+   ===================================================== */
 .hero {
-  min-height: 60vh;
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
   background: linear-gradient(to right, #00adb5, #393e46);
   color: white;
-  padding: 40px 20px;
-}
-
-.hero h2 {
-  font-size: 40px;
-}
-
-.hero p {
-  margin-top: 10px;
-}
-
-
-.hero {
   min-height: auto;
   padding: 40px 8%;
 }
 
-.hero h1 { font-size: 2.6rem; }
-.hero-role { font-size: 1.2rem; }
-.hero-desc { margin-bottom: 18px; }
-
-.hero-photo img,
-.hero-photo {
-  width: 230px;
-  height: 230px;
+.hero > * {
+  position: relative;
+  z-index: 1;               /* content fade er upore thakbe */
 }
 
-@media (max-width: 768px) {
-  .hero {
-    height: auto;
-    padding: 50px 6%;
-  }
-}
+.hero h2 { font-size: 40px; }
+.hero p  { margin-top: 10px; }
 
 .hero-content {
   display: flex;
@@ -101,18 +167,67 @@ nav a.active {
   margin: 0 auto;
 }
 
-.hero-greet { font-size: 1.5rem; opacity: 0.9; margin-bottom: 6px; }
+/* Hello, I'm + wave */
+.hero-greet {
+  font-size: 1.5rem;
+  opacity: 0.9;
+  margin: 0 0 -12px 0;
+  line-height: 1.2;
+}
 
-.hero h1 { font-size: 3.4rem; margin: 0 0 10px; color: #fff; }
+.wave {
+  display: inline-block;
+  transform-origin: 80% 80%;
+  font-size: 1.8em;
+  line-height: 1;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: wave-hand 2.5s infinite;
+}
 
-.hero-role { font-size: 1.5rem; font-weight: 500; margin-bottom: 16px; min-height: 36px; }
-.cursor { animation: blink 1s infinite; }
+@keyframes wave-hand {
+  0%   { transform: rotate(0deg); }
+  10%  { transform: rotate(14deg); }
+  20%  { transform: rotate(-8deg); }
+  30%  { transform: rotate(14deg); }
+  40%  { transform: rotate(-4deg); }
+  50%  { transform: rotate(10deg); }
+  60%  { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Naam */
+.hero h1 {
+  font-size: 3.4rem;
+  margin: -5px 0 10px;
+  color: #fff;
+}
+
+/* Typing text */
+.hero-role {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 16px;
+  min-height: 36px;
+  color: #ffe66d;
+  text-shadow: 0 0 10px rgba(255, 230, 109, 0.5);
+}
+
+.cursor {
+  color: #ffe66d;
+  animation: blink 1s infinite;
+}
+
 @keyframes blink { 50% { opacity: 0; } }
 
-.hero-desc { max-width: 480px; line-height: 1.7; opacity: 0.92; margin-bottom: 26px; }
+.hero-desc {
+  max-width: 480px;
+  line-height: 1.7;
+  opacity: 0.92;
+  margin-bottom: 26px;
+}
 
-.hero-buttons { display: flex; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
-
+/* Hero buttons */
 .hero-buttons {
   display: flex;
   gap: 16px;
@@ -127,15 +242,15 @@ nav a.active {
   justify-content: center;
   gap: 10px;
   padding: 13px 28px;
-  border-radius: 50px;          /* pill shape */
+  border-radius: 50px;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
   letter-spacing: 0.3px;
   position: relative;
   overflow: hidden;
-  white-space: nowrap;          /* text niche vanga bondho */
-  flex: 0 1 auto;               /* jayga kom hole choto hobe */
+  white-space: nowrap;
+  flex: 0 1 auto;
   transition: all 0.3s ease;
 }
 
@@ -146,7 +261,6 @@ nav a.active {
   transition: transform 0.3s ease;
 }
 
-/* Primary: gradient + glow */
 .btn-primary {
   background: linear-gradient(135deg, #ffe66d, #ff9f43);
   color: #1a1a1a;
@@ -159,11 +273,8 @@ nav a.active {
   box-shadow: 0 10px 28px rgba(255, 159, 67, 0.7);
 }
 
-.btn-primary:hover svg {
-  transform: scale(1.15);
-}
+.btn-primary:hover svg { transform: scale(1.15); }
 
-/* Outline: glass effect */
 .btn-outline {
   background: rgba(255, 242, 126, 0.1);
   backdrop-filter: blur(6px);
@@ -172,73 +283,26 @@ nav a.active {
 }
 
 .btn-outline:hover {
-  background: #fff;             /* FIX: shada background */
-  color: #111;                  /* FIX: kalo text, ekhon clear dekha jabe */
+  background: #fff;
+  color: #111;
   transform: translateY(-4px);
   box-shadow: 0 10px 28px rgba(254, 253, 253, 0.35);
 }
 
-.btn-outline:hover svg {
-  transform: translateY(3px);   /* download arrow niche namar feel */
-}
+.btn-outline:hover svg { transform: translateY(3px); }
 
-@media (max-width: 768px) {
-  .hero-buttons { justify-content: center; }
-}
-
-.hero-social { display: flex; gap: 20px; }
-.hero-social a { color: #fff; text-decoration: none; opacity: 0.85; }
-.hero-social a:hover { opacity: 1; text-decoration: underline; }
-
-.hero-photo {
-  width: 300px;
-  height: 300px;
-  flex-shrink: 0;               /* flex-e squeeze hobe na */
-  aspect-ratio: 1 / 1;          /* shobshomoy perfect gol */
-  border-radius: 50%;
-  overflow: hidden;
-  border: 5px solid rgba(255,255,255,0.8);
-  box-shadow: 0 10px 35px rgba(0,0,0,0.35);
-}
-
-.hero-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-  transform: scale(1.0);   /* 1.1 = zoom in, 0.9 = zoom out */
-}
-
-@media (max-width: 768px) {
-  .hero-content { flex-direction: column-reverse; text-align: center; }
-  .hero-desc { margin-left: auto; margin-right: auto; }
-  .hero-buttons, .hero-social { justify-content: center; }
-  .hero h1 { font-size: 2.6rem; }
-}
-
-
-.btn {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 10px 20px;
-  background: white;
-  color: #00adb5;
-  text-decoration: none;
-  border-radius: 5px;
-}
-
-/* Social neon boxes */
+/* Neon social boxes */
 .hero-social {
   display: flex;
   gap: 14px;
   width: 100%;
-  max-width: 480px;      /* niche-r line-er pura width cover korbe */
+  max-width: 480px;
   margin-top: 8px;
 }
 
 .neon-btn {
-  --c: #00f5ff;          /* default neon color */
-  flex: 1;               /* tinta box soman bhabe pura row bhore nebe */
+  --c: #00f5ff;
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,645 +335,39 @@ nav a.active {
   box-shadow: 0 0 18px var(--c), 0 0 36px var(--c);
 }
 
-@media (max-width: 768px) {
-  .hero-social { margin: 8px auto 0; }
-  .neon-btn span { font-size: 0.85rem; }
-}
-
-/* Typing text  */
-.hero-role {
-  color: #ffe66d;                          /* bright yellow */
-  text-shadow: 0 0 10px rgba(255, 230, 109, 0.5);
-}
-
-.cursor {
-  color: #ffe66d;
-}
-
-/* Sections */
-section {
-  padding: 60px 50px;
-  text-align: center;
-}
-
-h2 {
-  margin-bottom: 20px;
-  color: #00adb5;
-}
-
-h3 {
-  margin-bottom: 20px;
-  color: #5f91fe;
-}
-
-/* About */
-.about p {
-  max-width: 600px;
-  margin: auto;
-}
-
-/* Skills */
-.skills {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.skill-box {
-  background: #f4f4f4;
-  padding: 20px;
-  border-radius: 10px;
+/* Hero photo */
+.hero-photo {
   width: 300px;
+  height: 300px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
 }
 
-.education {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  flex-direction: row;
-  gap: 15px;
-}
-.education-box {
-  background: #e4f9fb;
-  padding: 20px;
-  border-radius: 20px;
-  width: 300px;
-  max-width: 100%;
-}
-
-.edu-box {
-  background: #becffb;
-  padding: 5px;
-  border-radius: 10px;
+.hero-photo img {
   width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
 }
 
-/* Portfolio */
-.projects {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-}
-
-.project-card {
-  background: #f9f9f9;
-  padding: 20px;
-  border-radius: 10px;
-}
-
-/* Contact */
-.contact input,
-.contact textarea {
-  width: 100%;
-  padding: 10px;
-  margin: 10px 0;
-}
-
-.contact button {
+.btn {
+  display: inline-block;
+  margin-top: 20px;
   padding: 10px 20px;
-  border: none;
-  background: #00adb5;
-  color: white;
-  cursor: pointer;
-}
-
-
-
-/* Footer */
-footer {
-  background: #111;
-  color: white;
-  text-align: center;
-  padding: 15px;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  header {
-    flex-direction: column;
-    text-align: center;
-    gap: 10px;
-    padding: 15px 20px;
-  }
-
-  nav {
-    margin-top: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  nav a {
-    margin-left: 0;
-  }
-
-  .hero h2 {
-    font-size: 26px;
-  }
-
-  .hero p {
-    font-size: 14px;
-  }
-
-  section {
-    padding: 40px 16px;
-  }
-
-  .education {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .education-box {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .edu-box {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .skills {
-    justify-content: center;
-  }
-
-  .skill-box {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .projects {
-    grid-template-columns: 1fr;
-  }
-
-  .about p {
-    font-size: 15px;
-  }
-
-}
-
-
-  .about p {
-  max-width: 760px;
-  margin: 0 auto 24px;     /* center-e thakbe, niche 24px gap */
-  line-height: 1.85;
-  font-size: 1.05rem;
-  color: #444;
-  }
-
-  .about p:last-of-type {
-  margin-bottom: 0;
-  }
-
-.view-more-project{
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 240px;
-    height: 60px;
-
-    margin: 15px auto;
-    color: #fff;
-    text-decoration: none;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 1px;
-
-    background: #9cf9e7;
-    border-radius: 13px;
-
-    overflow: hidden;
-    z-index: 1;
-
-    transition: 0.3s ease;
-}
-
-/* Neon Animated Border */
-.view-more-project::before{
-    content: "";
-    position: absolute;
-    inset: -3px;
-
-    background: linear-gradient(
-        90deg,
-        #ff00ff,
-        #00ffff,
-        #00ff66,
-        #ffcc00,
-        #ff00ff
-    );
-
-    background-size: 300%;
-    border-radius: 20px;
-
-    animation: neonBorder 4s linear infinite;
-    z-index: -2;
-}
-
-/* Inner Dark Layer */
-.view-more-project::after{
-    content: "";
-    position: absolute;
-    inset: 2px;
-
-    background: #03999f;
-    border-radius: 13px;
-
-    z-index: -1;
-}
-
-/* Hover Effect */
-.view-more-project:hover{
-    transform: translateY(-3px) scale(1.04);
-
-    box-shadow:
-        0 0 10px #00ffff,
-        0 0 20px #ff00ff,
-        0 0 35px #00ff66;
-}
-
-/* Border Animation */
-@keyframes neonBorder{
-    0%{
-        background-position: 0%;
-    }
-    100%{
-        background-position: 300%;
-    }
+  background: white;
+  color: #00adb5;
+  text-decoration: none;
+  border-radius: 5px;
 }
 
 
 /* =====================================================
-   MOBILE FIXES (shobar shesh-e rakha hoyeche,
-   jate upor-er rule override kore)
+   4. FADE (hero + inner page banner er niche sada te mishano)
    ===================================================== */
-@media (max-width: 768px) {
-
-  /* Hero layout */
-  .hero-content {
-    gap: 28px;
-  }
-
-  .hero h1 {
-    font-size: 2.3rem;
-  }
-
-  .hero-greet {
-    font-size: 1.3rem;
-  }
-
-  .hero-role {
-    font-size: 1.15rem;
-    min-height: 30px;
-  }
-
-  .hero-desc {
-    font-size: 0.95rem;
-    margin-bottom: 20px;
-  }
-
-  /* Photo: gol circle-er bhitore full cover */
-  .hero-photo {
-    width: 220px;
-    height: 220px;
-    flex-shrink: 0;
-    aspect-ratio: 1 / 1;
-  }
-
-  .hero-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 15%;
-    transform: scale(1.1);       /* shudhu mobile-e ektu zoom, edge crop hobe */
-  }
-
-  /* Buttons: shobshomoy pasapasi */
-  .hero-buttons {
-    flex-wrap: nowrap;
-    justify-content: center;
-    gap: 10px;
-  }
-
-  .btn-primary,
-  .btn-outline {
-    padding: 11px 16px;
-    font-size: 0.85rem;
-    gap: 7px;
-  }
-
-  .btn-primary svg,
-  .btn-outline svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  /* Neon social boxes */
-  .hero-social {
-    max-width: 100%;
-    gap: 10px;
-  }
-
-  .neon-btn {
-    padding: 10px 8px;
-    gap: 7px;
-  }
-
-  .neon-btn svg {
-    width: 18px;
-    height: 18px;
-  }
-
-  /* About text */
-  .about p {
-    font-size: 0.98rem;
-    line-height: 1.75;
-    margin-bottom: 18px;
-  }
-
-  /* Cards ar button */
-  .education-box,
-  .skill-box {
-    padding: 16px;
-  }
-
-  .view-more-project {
-    width: 210px;
-    height: 54px;
-    font-size: 17px;
-  }
-
-  .contact input,
-  .contact textarea {
-    font-size: 16px;    /* iPhone-e input-e auto zoom hobe na */
-  }
-}
-
-/* Khub choto phone (400px ba tar niche) */
-@media (max-width: 400px) {
-
-  .hero h1 {
-    font-size: 2rem;
-  }
-
-  .hero-photo {
-    width: 190px;
-    height: 190px;
-  }
-
-  .btn-primary,
-  .btn-outline {
-    padding: 10px 12px;
-    font-size: 0.78rem;
-  }
-
-  .btn-primary svg,
-  .btn-outline svg {
-    display: none;      /* jayga bachate icon lukano */
-  }
-
-  .neon-btn {
-    padding: 9px 6px;
-    gap: 5px;
-  }
-
-  .neon-btn span {
-    font-size: 0.75rem;
-  }
-
-  .neon-btn svg {
-    width: 16px;
-    height: 16px;
-  }
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-html, body {
-  line-height: 1.6;
-  color: #333;
-  width: 100%;
-}
-
-body {
-  overflow-x: hidden;
-}
-
-nav a.active {
-  color: #4f46e5;
-  font-weight: bold;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* ===== Section ===== */
-section.experience {
-  padding: 10px 20px 10px;   /* upor-niche gap. aro komate chaile 30 → 15 koro */
-  max-width: 1000px;
-  margin: 0 auto;
-  scroll-margin-top: 80px;
-}
-
-/* ===== Heading ===== */
-.experience-title {
-  font-family: 'Poppins', sans-serif;
-  font-size: 2.2rem;          /* HEADING SIZE: ekhane change koro (2rem = chhoto, 3rem = boro) */
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-align: center;
-  margin: 0 0 4px 0;          /* heading ar subheading er gap */
-  text-decoration: none;
-  border-bottom: none;
-}
-
-/* heading er underline ke bondho kora */
-.experience-title::after,
-.experience-title::before {
-  display: none !important;
-  content: none !important;
-}
-
-/* ===== Sub heading ===== */
-.experience-subtitle {
-  font-family: 'Poppins', sans-serif;
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: #929291;
-  text-align: center;
-  margin: 0 0 22px 0;
-}
-
-/* ===== Cards ===== */
-.experience-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 360px);
-  justify-content: center;    /* duto card ke majhkhane ane */
-  gap: 24px;                  /* duto card er majher gap */
-}
-
-.experience-grid .certificate-card {
-  width: 100%;
-  margin: 0;
-  box-sizing: border-box;
-  padding: 26px 24px;
-  background: #fff;
-  border-radius: 18px;
-  border-top: 4px solid #25aeb0;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.09);
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.experience-grid .certificate-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 30px rgba(37, 174, 176, 0.25);
-}
-
-.experience-grid .certificate-card h3 {
-  font-family: 'Poppins', sans-serif;
-  font-size: 1.1rem;
-  line-height: 1.4;
-  margin: 0 0 12px 0;
-}
-
-.experience-grid .certificate-card p {
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: #555;
-  margin: 0 0 12px 0;
-}
-
-.experience-grid .certificate-card span {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #1a7f85;
-  margin-bottom: 18px;
-}
-
-/* buttons ke card er niche ek line e rakha */
-.experience-grid .cert-buttons {
-  margin-top: auto;           /* dutor card er button ek line e thakbe */
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-/* ===== Mobile ===== */
-
-/* Hamburger button: desktop e lukano */
-.menu-toggle {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 42px;
-  height: 42px;
-  padding: 10px;
-  background: transparent;
-  border: 2px solid #25aeb0;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.menu-toggle span {
-  display: block;
-  height: 2px;
-  width: 100%;
-  background: #fff;
-  border-radius: 2px;
-  transition: all 0.3s ease;
-}
-
-/* X icon jokhon menu khola */
-.menu-toggle.open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-.menu-toggle.open span:nth-child(2) {
-  opacity: 0;
-}
-.menu-toggle.open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-/* ===== Mobile ===== */
-@media (max-width: 800px) {
-  .navbar {
-    flex-wrap: wrap;
-    padding: 12px 20px;
-  }
-
-  .menu-toggle {
-    display: flex;
-  }
-
-  .nav-links {
-    display: none;            /* prothome lukano */
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    gap: 6px;
-    margin-top: 14px;
-  }
-
-  .nav-links.show {
-    display: flex;            /* hamburger click korle dekhabe */
-  }
-
-  .nav-links a {
-    text-align: center;
-    border-radius: 12px;
-  }
-}
-
-
-.hero-greet {
-  margin: 0 0 -12px 0;     /* niche er gap: aro komate 0 koro */
-  line-height: 1.2;
-}
-
-.wave {
-  line-height: 1;        /* emoji boro hoye line uchu na kore */
-}
-
-.hero-text h1 {
-  margin-top: -5px;         /* naam er upor er gap */
-}
-
-
-.wave {
-  display: inline-block;
-  transform-origin: 80% 80%;
-  font-size: 1.8em;            /* emoji er size: 1.3em = ektu boro, 2em = onek boro */
-  margin-left: 2px;            /* "I'm" ar emoji er majher gap */
-  vertical-align: middle;      /* text er sathe line e thik thakbe */
-  animation: wave-hand 2.5s infinite;
-}
-
-@keyframes wave-hand {
-  0%   { transform: rotate(0deg); }
-  10%  { transform: rotate(14deg); }
-  20%  { transform: rotate(-8deg); }
-  30%  { transform: rotate(14deg); }
-  40%  { transform: rotate(-4deg); }
-  50%  { transform: rotate(10deg); }
-  60%  { transform: rotate(0deg); }
-  100% { transform: rotate(0deg); }
-}
-
-
-.hero,
 .fade-banner {
   position: relative;
 }
@@ -944,16 +402,15 @@ section.experience {
   );
 }
 
-/* banner er bhitorer content fade er upore thakbe */
+/* inner page banner er fade chhoto */
+.fade-banner::after {
+  height: 90px;
+}
+
 .fade-banner > * {
   position: relative;
   z-index: 1;
 }
-
-.fade-banner::after {
-  height: 90px;               /* 100px theke komalam. aro komate 40px koro */
-}
-
 
 .fade-banner h1,
 .fade-banner h2,
@@ -962,17 +419,471 @@ section.experience {
 }
 
 
-
-
-.hero-text,
-.hero-image {
+/* =====================================================
+   5. ABOUT / SKILLS / EDUCATION / PROJECTS / CONTACT
+   ===================================================== */
+.about {
+  margin-top: -40px;
   position: relative;
-  z-index: 1;              /* content fade er upore thakbe */
+  z-index: 2;
+}
+
+.about p {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  line-height: 1.85;
+  font-size: 1.05rem;
+  color: #444;
+}
+
+.about p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Skills */
+.skills {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.skill-box {
+  background: #f4f4f4;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+}
+
+/* Education */
+.education {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  flex-direction: row;
+  gap: 15px;
+}
+
+.education-box {
+  background: #e4f9fb;
+  padding: 20px;
+  border-radius: 20px;
+  width: 300px;
+  max-width: 100%;
+}
+
+.edu-box {
+  background: #becffb;
+  padding: 5px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  background: #f9f9f9;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+/* Contact */
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.contact button {
+  padding: 10px 20px;
+  border: none;
+  background: #00adb5;
+  color: white;
+  cursor: pointer;
+}
+
+/* Footer */
+footer {
+  background: #111;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+/* View more project button (neon border) */
+.view-more-project {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 240px;
+  height: 60px;
+  margin: 15px auto;
+  color: #fff;
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: #9cf9e7;
+  border-radius: 13px;
+  overflow: hidden;
+  z-index: 1;
+  transition: 0.3s ease;
+}
+
+.view-more-project::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  background: linear-gradient(90deg, #ff00ff, #00ffff, #00ff66, #ffcc00, #ff00ff);
+  background-size: 300%;
+  border-radius: 20px;
+  animation: neonBorder 4s linear infinite;
+  z-index: -2;
+}
+
+.view-more-project::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: #03999f;
+  border-radius: 13px;
+  z-index: -1;
+}
+
+.view-more-project:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 10px #00ffff, 0 0 20px #ff00ff, 0 0 35px #00ff66;
+}
+
+@keyframes neonBorder {
+  0%   { background-position: 0%; }
+  100% { background-position: 300%; }
 }
 
 
-.about {
-  margin-top: -40px;      /* je koto upore tulte chao, tato minus koro */
-  position: relative;
-  z-index: 2;             /* About hero er upore thakbe */
+/* =====================================================
+   6. EXPERIENCE SECTION
+   ===================================================== */
+section.experience {
+  padding: 10px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  scroll-margin-top: 80px;
+}
+
+.experience-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  margin: 0 0 4px 0;
+  text-decoration: none;
+  border-bottom: none;
+}
+
+.experience-title::after,
+.experience-title::before {
+  display: none !important;
+  content: none !important;
+}
+
+.experience-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #929291;
+  text-align: center;
+  margin: 0 0 22px 0;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 360px);
+  justify-content: center;
+  gap: 24px;
+}
+
+.experience-grid .certificate-card {
+  width: 100%;
+  margin: 0;
+  padding: 26px 24px;
+  background: #fff;
+  border-radius: 18px;
+  border-top: 4px solid #25aeb0;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.09);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-grid .certificate-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(37, 174, 176, 0.25);
+}
+
+.experience-grid .certificate-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  margin: 0 0 12px 0;
+}
+
+.experience-grid .certificate-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #555;
+  margin: 0 0 12px 0;
+}
+
+.experience-grid .certificate-card span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1a7f85;
+  margin-bottom: 18px;
+}
+
+.experience-grid .cert-buttons {
+  margin-top: auto;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+
+/* =====================================================
+   7. RESPONSIVE (shobar shesh e, jate upor er rule override kore)
+   ===================================================== */
+
+/* ----- Tablet / mobile: navbar + experience (800px) ----- */
+@media (max-width: 820px) {
+
+  /* Navbar: left e chobi+nam, right e hamburger */
+  .navbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+  }
+
+  .navbar .logo {
+    font-size: 1.15rem;
+    gap: 10px;
+  }
+
+  .navbar .logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+  }
+
+  /* prothome tab gulo lukano */
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 6px;
+    margin-top: 10px;
+    padding-bottom: 6px;
+  }
+
+  /* hamburger click korle dropdown */
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links a {
+    text-align: center;
+    padding: 10px;
+    border-radius: 12px;
+  }
+
+  /* Experience: ek column, upor-niche */
+  section.experience {
+    padding: 20px 16px;
+    overflow-x: hidden;
+  }
+
+  .experience-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    gap: 20px;
+  }
+
+  .experience-grid .certificate-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* ----- Mobile (768px) ----- */
+@media (max-width: 768px) {
+
+  section {
+    padding: 40px 16px;
+  }
+
+  .hero {
+    height: auto;
+    padding: 50px 6%;
+  }
+
+  .hero h2 { font-size: 26px; }
+  .hero p  { font-size: 14px; }
+
+  .hero-content {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .hero h1 { font-size: 2.3rem; }
+
+  .hero-greet { font-size: 1.3rem; }
+
+  .hero-role {
+    font-size: 1.15rem;
+    min-height: 30px;
+  }
+
+  .hero-desc {
+    font-size: 0.95rem;
+    margin: 0 auto 20px;
+  }
+
+  .hero-photo {
+    width: 220px;
+    height: 220px;
+  }
+
+  .hero-photo img {
+    transform: scale(1.1);
+  }
+
+  .hero-buttons {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    padding: 11px 16px;
+    font-size: 0.85rem;
+    gap: 7px;
+  }
+
+  .btn-primary svg,
+  .btn-outline svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero-social {
+    max-width: 100%;
+    margin: 8px auto 0;
+    gap: 10px;
+  }
+
+  .neon-btn {
+    padding: 10px 8px;
+    gap: 7px;
+  }
+
+  .neon-btn span { font-size: 0.85rem; }
+
+  .neon-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .about p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+
+  .education {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .education-box,
+  .edu-box,
+  .skill-box {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .education-box,
+  .skill-box {
+    padding: 16px;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+  .view-more-project {
+    width: 210px;
+    height: 54px;
+    font-size: 17px;
+  }
+
+  .contact input,
+  .contact textarea {
+    font-size: 16px;
+  }
+}
+
+/* ----- Khub choto phone (400px) ----- */
+@media (max-width: 400px) {
+
+  .hero h1 { font-size: 2rem; }
+
+  .hero-photo {
+    width: 190px;
+    height: 190px;
+  }
+
+  .btn-primary,
+  .btn-outline {
+    padding: 10px 12px;
+    font-size: 0.78rem;
+  }
+
+  .btn-primary svg,
+  .btn-outline svg {
+    display: none;
+  }
+
+  .neon-btn {
+    padding: 9px 6px;
+    gap: 5px;
+  }
+
+  .neon-btn span { font-size: 0.75rem; }
+
+  .neon-btn svg {
+    width: 16px;
+    height: 16px;
+  }
 }
