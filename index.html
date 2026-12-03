@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Link CSS -->
+  <link rel="stylesheet" href="style1.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+<header class="navbar">
+
+  <a href="index.html" class="logo">
+    <img src="image/My_photo.png" alt="Arghya Daw">
+    <h1>Arghya Daw</h1>
+  </a>
+
+
+  <!-- Hamburger button -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="about.html#experience">Experience</a></li>
+    <li><a href="projects.html">Project</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+</header>
+
+  <!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-text">
+      <p class="hero-greet">Hello, I'm <span class="wave">👋</span> </p>
+      <h1>Arghya Daw</h1>
+      <h3 class="hero-role">
+        <span id="typing"></span><span class="cursor">|</span>
+      </h3>
+      <p class="hero-desc">
+        B.Tech graduate in AI-ML Engineering, building intelligent systems
+        and engaging digital experiences.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#portfolio" class="btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        <span>View My Projects</span>
+        </a>
+        <a href="certificates/Resume_tex_final.pdf" target="_blank" download class="btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+        <span>Download Resume</span>
+        </a>
+      </div>
+
+
+      <div class="hero-social">
+        <a href="https://github.com/arghyadaw" target="_blank" class="neon-btn github">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        <span>GitHub</span>
+        </a>
+
+        <a href="https://linkedin.com/in/your-username" target="_blank" class="neon-btn linkedin">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <span>LinkedIn</span>
+        </a>
+
+        <a href="mailto:arghya40kudaw@gmail.com" class="neon-btn email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span>Email</span>
+        </a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="image/My_photo.png" alt="Arghya Daw">
+    </div>
+  </div>
+</section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <p>
+    I am a B.Tech graduate in AI-ML Engineering from the University of Kalyani (2022–26) with hands-on experience
+    in Python-based AI/ML projects, web design, and social media video editing. Through my internship and college
+    projects, I have worked on Fruit Image Classification, Credit Card Fraud Detection, and RealmixGAN, applying
+    machine learning and deep learning techniques to real-world problems in computer vision, financial security,
+    and generative modeling.
+    </p>
+    <p>
+    Beyond these, I have built an AI chatbot using NLP and intent classification, and a secure real-time group chat
+    application using RSA encryption, socket programming, and multithreading. I am also trained in Adobe Photoshop
+    and Adobe Premiere Pro, which lets me pair technical solutions with strong visual communication.
+    </p>
+    <p>
+    Outside of technology, I enjoy drawing and writing Bengali poetry, creative pursuits that fuel my imagination and
+    help me approach problems with a fresh perspective. I am currently open to opportunities where I can apply
+    and grow my skills while building intelligent, user-focused solutions.
+    </p>
+  </section>
+
+  <!-- Education Section (same as portfolio.html) -->
+  <section id="Education">
+    <h2>My Education</h2>
+    <div class="education">
+      <div class="education-box">
+        <h3>B.Tech (CSE)</h3>
+        <p>Dept. of CSE, University of Kalyani</p>
+        <p>Nov 2022 – Jul 2026</p>
+        <div class="edu-box">
+          <span>CGPA : 8.35</span>
+          <span>Percentage : 77.25%</span>
+          <span>Graduated</span>
+        </div>
+      </div>
+      <div class="education-box">
+        <h3>Higher Secondary</h3>
+        <p>Barasat Mahatma Gandhi Memorial High School</p>
+        <p>Passed in 2022</p>
+        <div class="edu-box">
+          <span>Percentage : 90%</span>
+          <span>Grade : A+</span>
+        </div>
+      </div>
+      <div class="education-box">
+        <h3>Madhyamik Examination</h3>
+        <p>Udayrajpur Hariharpur High School (H.S.)</p>
+        <p>Passed in 2020</p>
+        <div class="edu-box">
+          <span>Percentage: 90%</span>
+          <span>Grade: AA</span>
+        </div>
+      </div>
+      <div class="education-box">
+        <h3>Other Curriculum</h3>
+        <p>Video Editing &amp; Graphics Designing (University of Kalyani)</p>
+        <p>Web Designing</p>
+        <p>Drawing</p>
+        <p>writing Bengali Poetry</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Skills -->
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skills">
+      <div class="skill-box">Python</div>
+      <div class="skill-box">HTML</div>
+      <div class="skill-box">CSS</div>
+      <div class="skill-box">Design</div>
+      <div class="skill-box">Photoshop</div>
+      <div class="skill-box">ML Model</div>
+      <div class="skill-box">Marketing</div>
+      <a href="skills.html" class="view-more-skill">View More →</a>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <h2>My Work</h2>
+    <div class="projects">
+      <div class="proj-card" data-category="aiml">
+        <div class="proj-card-top">
+          <span class="proj-tag aiml-tag">AI / ML</span>
+          <div class="proj-icon">🧠</div>
+        </div>
+        <h3>Mental-Health</h3>
+        <p>An AI-powered mental health companion chatbot for students, built with Python, Streamlit, and Gemini API — offering empathetic conversations, mood detection, and relaxation tips.</p>
+        <div class="proj-tech">
+          <span>Python</span><span>pandas</span><span>plotly</span><span>Streamlit</span><span>google-genai</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/ArghyaDaw" target="_blank" class="proj-link-btn">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-category="aiml">
+        <div class="proj-card-top">
+          <span class="proj-tag aiml-tag">AI / ML</span>
+          <div class="proj-icon">🤖🧠</div>
+        </div>
+        <h3>RealMixGAN</h3>
+        <p>"Accelerating GAN Convergence by Leaking Real Data Distribution into the Latent Space”. RealMixGAN improves traditional GAN training by mixing noise with real data from a rolling buffer. This hybrid approach resulted in a 52.8% reduction on the MNIST dataset.</p>
+        <div class="proj-tech">
+          <span>Python</span><span>TensorFlow</span><span>PyTorch</span><span>GAN</span><span>Adam Optimizer</span><span>Dropout Regularization</span>
+        </div>
+        <div class="proj-links">
+          <a href="#" class="proj-link-btn">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-category="web">
+        <div class="proj-card-top">
+          <span class="proj-tag web-tag">Web</span>
+          <div class="proj-icon">🌐</div>
+        </div>
+        <h3>Portfolio Website</h3>
+        <p>A fully responsive personal portfolio website designed and coded from scratch using HTML, CSS, and JavaScript.</p>
+        <div class="proj-tech">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        <div class="proj-links">
+          <a href="#" class="proj-link-btn">Live Demo →</a>
+          <a href="#" class="proj-link-btn outline">GitHub →</a>
+        </div>
+      </div>
+
+      
+    </div>
+    <a href="projects.html" class="view-more-project">View More project →</a>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Arghya Daw">
+      <input type="email" placeholder="arghya40kudaw@gmail.com">
+      <textarea rows="5" placeholder="If you have need to build a AI-ML project , So please contact with me. Contact - 9330799732"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Designed & Built by Arghya Daw · © 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

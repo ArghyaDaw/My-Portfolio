@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects – Arghya Daw</title>
+  <link rel="stylesheet" href="style1.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+<header class="navbar">
+
+  <a href="index.html" class="logo">
+    <img src="image/My_photo.png" alt="Arghya Daw">
+    <h1>Arghya Daw</h1>
+  </a>
+
+  <!-- Hamburger button -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="about.html#experience">Experience</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+</header>
+
+
+  <!-- Page Banner -->
+  <section class="page-banner  fade-banner">
+    <h2>My Projects</h2>
+    <p>A showcase of what I've built — AI/ML, Web, and Creative work</p>
+  </section>
+
+  <!-- Filter Tabs -->
+  <section class="projects-page" id="projects">
+
+    <div class="filter-tabs">
+      <button class="filter-btn active" onclick="filterProjects('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProjects('aiml', this)">AI / ML</button>
+      <button class="filter-btn" onclick="filterProjects('web', this)">Web</button>
+      <button class="filter-btn" onclick="filterProjects('design', this)">Design &amp; Media</button>
+    </div>
+
+    <!-- Project Cards Grid -->
+    <div class="projects-grid" id="projects-grid">
+
+      <div class="proj-card" data-category="python">
+        <div class="proj-card-top">
+          <span class="proj-tag python-tag">Python</span>
+          <div class="proj-icon">🔐</div>
+        </div>
+        <h3>RSA Chat Application</h3>
+        <p>Developed a multi-user group chat application in Python with end-to-end message protection using RSA encryption. Implemented threaded client handling and delivered both GUI and CLI interfaces.</p>
+        <div class="proj-tech">
+          <span>Python</span><span>RSA</span><span>Socket</span><span>Threading</span><span>Tkinter</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/arghyadaw/rsa-chat-application" target="_blank" class="proj-link-btn">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-category="aiml">
+        <div class="proj-card-top">
+          <span class="proj-tag aiml-tag">AI / ML</span>
+          <div class="proj-icon">🧠</div>
+        </div>
+        <h3>Mental-Health</h3>
+        <p>An AI-powered mental health companion chatbot for students, built with Python, Streamlit, and Gemini API — offering empathetic conversations, mood detection, and relaxation tips.</p>
+        <div class="proj-tech">
+          <span>Python</span><span>pandas</span><span>plotly</span><span>Streamlit</span><span>google-genai</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/ArghyaDaw/mental-health" target="_blank" class="proj-link-btn">GitHub →</a>
+        </div>
+      </div>  
+      
+      <div class="proj-card" data-category="aiml">
+        <div class="proj-card-top">
+          <span class="proj-tag aiml-tag">AI / ML</span>
+          <div class="proj-icon">📸🧠</div>
+        </div>
+        <h3>Fruit Image Classifier</h3>
+        <p>A deep learning model trained to classify fruits' images into categories using a CNN architecture with TensorFlow/Keras.</p>
+        <div class="proj-tech">
+          <span>Python</span><span>TensorFlow</span><span>Keras</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/ArghyaDaw/Fruit_image-Classification-CNN" target="_blank" class="proj-link-btn">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-category="aiml">
+        <div class="proj-card-top">
+          <span class="proj-tag aiml-tag">AI / ML</span>
+          <div class="proj-icon">🤖🧠</div>
+        </div>
+        <h3>RealMixGAN</h3>
+        <p>"Accelerating GAN Convergence by Leaking Real Data Distribution into the Latent Space”. RealMixGAN improves traditional GAN training by mixing noise with real data from a rolling buffer. This hybrid approach resulted in a 52.8% reduction on the MNIST dataset.</p>
+        <div class="proj-tech">
+          <span>Python</span><span>TensorFlow</span><span>PyTorch</span><span>GAN</span><span>Adam Optimizer</span><span>Dropout Regularization</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/ArghyaDaw/realmixgan" target="_blank" class="proj-link-btn">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-category="aiml">
+        <div class="proj-card-top">
+          <span class="proj-tag aiml-tag">AI / ML</span>
+          <div class="proj-icon">🧠</div>
+        </div>
+        <h3>Credit Card Fraud Detection</h3>
+        <p>This project builds a data-driven system to automatically flag fraudulent transactions by learning complex patterns from historical data.The Deep Neural Network achieved the highest performance compared to traditional machine learning models.</p>
+        <div class="proj-tech">
+          <span>Python</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span><span>Pandas,NumPy</span><span>Matplotlib</span><span>TensorFlow</span><span>Seaborn</span><span>DNN</span><span>ML Model</span><span>SMOTE</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/ArghyaDaw/credit-card-fraud-detection" target="_blank" class="proj-link-btn">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-category="aiml">
+        <div class="proj-card-top">
+          <span class="proj-tag aiml-tag">AI / ML</span>
+          <div class="proj-icon">📊</div>
+        </div>
+        <h3>Data Analysis Dashboard</h3>
+        <p>An interactive data analysis project using Pandas and Matplotlib to visualize trends in real-world datasets.</p>
+        <div class="proj-tech">
+          <span>Python</span><span>Pandas</span><span>Matplotlib</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/arghyadaw/arghyadaw.github.io" class="proj-link-btn">GitHub →</a>
+        </div>
+      </div>
+
+
+
+      <div class="proj-card" data-category="web">
+        <div class="proj-card-top">
+          <span class="proj-tag web-tag">Web</span>
+          <div class="proj-icon">🌐</div>
+        </div>
+        <h3>Portfolio Website</h3>
+        <p>A fully responsive personal portfolio website designed and coded from scratch using HTML, CSS, and JavaScript.</p>
+        <div class="proj-tech">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://arghyadaw.github.io/My-Portfolio/" target="_blank class="proj-link-btn">Live Demo →</a>
+          <a href="https://github.com/ArghyaDaw/My-Portfolio" target="_blank" class="proj-link-btn outline">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-category="web">
+        <div class="proj-card-top">
+          <span class="proj-tag web-tag">Web</span>
+          <div class="proj-icon">🛒</div>
+        </div>
+        <h3>Landing Page Design</h3>
+        <p>A clean product landing page with modern layout, call-to-action sections, and responsive design for all screen sizes.</p>
+        <div class="proj-tech">
+          <span>HTML</span><span>CSS</span>
+        </div>
+        <div class="proj-links">
+          <a href="#" class="proj-link-btn">Live Demo →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-category="design">
+        <div class="proj-card-top">
+          <span class="proj-tag design-tag">Design</span>
+          <div class="proj-icon">🎬</div>
+        </div>
+        <h3>Social Media Video Edits</h3>
+        <p>Produced and edited short-form videos for social media platforms, including motion graphics and transitions using Premiere Pro.</p>
+        <div class="proj-tech">
+          <span>Premiere Pro</span><span>Photoshop</span><span>Canva</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://youtube.com/@arghyadaw" target="_blank" class="proj-link-btn">View on YouTube →</a>
+        </div>
+      </div>
+
+      <div class="proj-card" data-category="design">
+        <div class="proj-card-top">
+          <span class="proj-tag design-tag">Design</span>
+          <div class="proj-icon">🎨</div>
+        </div>
+        <h3>Graphics &amp; Poster Design</h3>
+        <p>Designed promotional posters, thumbnails, and branding materials for academic events and personal projects.</p>
+        <div class="proj-tech">
+          <span>Photoshop</span><span>Canva</span>
+        </div>
+        <div class="proj-links">
+          <a href="#" class="proj-link-btn">View Work →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="projects-cta">
+    <h2>Have a Project in Mind?</h2>
+    <p>I'm open to collaborations in AI/ML development, web design, and content creation.</p>
+    <a href="contact.html" class="btn" style="background:#00adb5; color:white; padding:12px 28px; border-radius:8px; text-decoration:none; font-weight:600;">Let's Talk →</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Designed & Built by Arghya Daw · © 2026</p>
+  </footer>
+
+  <script>
+    function filterProjects(category, btn) {
+      // Update active button
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Show/hide cards
+      document.querySelectorAll('.proj-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+          card.style.animation = 'fadeIn 0.3s ease';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

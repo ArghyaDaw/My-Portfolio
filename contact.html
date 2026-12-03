@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Arghya Daw</title>
+  <link rel="stylesheet" href="style1.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+
+<header class="navbar">
+
+  <a href="index.html" class="logo">
+    <img src="image/My_photo.png" alt="Arghya Daw">
+    <h1>Arghya Daw</h1>
+  </a>
+
+  <!-- Hamburger button -->
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="skills.html">Skills</a></li>
+    <li><a href="about.html#experience">Experience</a></li>
+    <li><a href="projects.html">Project</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+
+</header>
+
+
+  <!-- Page Banner -->
+  <section class="page-banner  fade-banner">
+    <h2>Contact Me</h2>
+    <p>Let's connect — I'm open to collaborations, projects, and opportunities</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact-page" id="contact">
+
+    <div class="contact-grid">
+
+      <!-- Contact Info Cards -->
+      <div class="contact-info-panel">
+        <h3>Get In Touch</h3>
+        <p class="contact-intro">Feel free to reach out through any of the channels below. I usually respond within 24 hours.</p>
+
+        <div class="contact-card">
+          <div class="contact-icon">📧</div>
+          <div class="contact-card-body">
+            <span class="contact-card-label">Email</span>
+            <a href="mailto:arghya40kudaw@gmail.com" class="contact-card-value">arghya40kudaw@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">📞</div>
+          <div class="contact-card-body">
+            <span class="contact-card-label">Phone / WhatsApp</span>
+            <a href="tel:+919330799732" class="contact-card-value">+91 93307 99732</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">💼</div>
+          <div class="contact-card-body">
+            <span class="contact-card-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/arghya-daw-a88249312/" target="_blank" class="contact-card-value">linkedin.com/in/arghyadaw</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">🐙</div>
+          <div class="contact-card-body">
+            <span class="contact-card-label">GitHub</span>
+            <a href="https://github.com/ArghyaDaw" target="_blank" class="contact-card-value">github.com/arghyadaw</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">📸</div>
+          <div class="contact-card-body">
+            <span class="contact-card-label">Facebook</span>
+            <a href="https://www.facebook.com/share/1Dm8S1MyaG/" target="_blank" class="contact-card-value">youtube.com/@arghyadaw</a>
+          </div>
+        </div>       
+
+        <div class="contact-card">
+          <div class="contact-icon">📸</div>
+          <div class="contact-card-body">
+            <span class="contact-card-label">Instagram</span>
+            <a href="https://www.instagram.com/arghya310_daw27?igsh=ZmFyaHU4ZHIwemM1" target="_blank" class="contact-card-value">@arghyadaw</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">▶️</div>
+          <div class="contact-card-body">
+            <span class="contact-card-label">YouTube</span>
+            <a href="https://youtube.com/@urtdda-z1s?si=V9cvkVng8EvqTCDe" target="_blank" class="contact-card-value">youtube.com/@arghyadaw</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-icon">📍</div>
+          <div class="contact-card-body">
+            <span class="contact-card-label">Location</span>
+            <span class="contact-card-value plain">Hridaypur, Barasat, Kolkata - 700127, West Bengal, India</span>
+          </div>
+        </div>
+
+        <div class="availability-badge">
+          <span class="dot"></span> Available for Freelance &amp; Internship
+        </div>
+      </div>
+
+      <!-- Message Form -->
+      <div class="contact-form-panel">
+        <h3>Send a Message</h3>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Your Name</label>
+              <input type="text" id="fname" placeholder="e.g. Rahul Sharma">
+            </div>
+            <div class="form-group">
+              <label for="femail">Your Email</label>
+              <input type="email" id="femail" placeholder="you@google.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fsubject">Subject</label>
+            <input type="text" id="fsubject" placeholder="e.g. AI-ML Project Collaboration">
+          </div>
+          <div class="form-group">
+            <label for="fmessage">Message</label>
+            <textarea id="fmessage" rows="6" placeholder="Tell me about your project or query..."></textarea>
+          </div>
+          <button class="contact-submit-btn" onclick="handleSubmit()">Send Message ✉️</button>
+          <p class="form-note" id="form-success" style="display:none;">✅ Message noted! I'll reach out to you shortly.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>Designed & Built by Arghya Daw · © 2026</p>
+  </footer>
+
+  <script>
+    function handleSubmit() {
+      const name = document.getElementById('fname').value.trim();
+      const email = document.getElementById('femail').value.trim();
+      const message = document.getElementById('fmessage').value.trim();
+      if (!name || !email || !message) {
+        alert('Please fill in Name, Email, and Message before sending.');
+        return;
+      }
+      document.getElementById('form-success').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
