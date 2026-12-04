@@ -1,9 +1,33 @@
 /* =========================================
-   1. Typing effect (shudhu jei page e #typing ache)
+   1. Mobile hamburger menu (sobar age, jate onno kichu fail korleo kaj kore)
    ========================================= */
-const typingEl = document.getElementById("typing");
+(function () {
+  const toggle = document.querySelector(".menu-toggle");
+  const menu = document.querySelector(".nav-links");
+  if (!toggle || !menu) return;
 
-if (typingEl) {
+  toggle.addEventListener("click", function () {
+    toggle.classList.toggle("open");
+    menu.classList.toggle("show");
+  });
+
+  // kono tab e click korle menu bondho hoye jabe
+  menu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      toggle.classList.remove("open");
+      menu.classList.remove("show");
+    });
+  });
+})();
+
+
+/* =========================================
+   2. Typing effect (shudhu jei page e #typing ache)
+   ========================================= */
+(function () {
+  const typingEl = document.getElementById("typing");
+  if (!typingEl) return;
+
   const roles = ["AI-ML Engineer", "Website Designer", "Graphics Designer", "Video Editor"];
   let roleIndex = 0;
   let charIndex = 0;
@@ -17,7 +41,7 @@ if (typingEl) {
       charIndex++;
       if (charIndex > word.length) {
         deleting = true;
-        setTimeout(type, 1200);   // shesh hole ektu thamo
+        setTimeout(type, 1200);
         return;
       }
     } else {
@@ -33,62 +57,35 @@ if (typingEl) {
   }
 
   type();
-}
+})();
 
 
 /* =========================================
-   2. Active tab highlight
-   - Normal page: je page e acho tar tab active
-   - Experience section e scroll korle Experience tab active
+   3. Active tab highlight
    ========================================= */
-const navAnchors = document.querySelectorAll(".nav-links a");
-const pageSections = document.querySelectorAll("section[id]");
-const currentPage = location.pathname.split("/").pop() || "index.html";
+(function () {
+  const navAnchors = document.querySelectorAll(".nav-links a");
+  const pageSections = document.querySelectorAll("section[id]");
+  if (!navAnchors.length) return;
 
-function updateActiveTab() {
-  let current = "";
+  const currentPage = location.pathname.split("/").pop() || "index.html";
 
-  pageSections.forEach(sec => {
-    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
-  });
+  function updateActiveTab() {
+    let current = "";
 
-  navAnchors.forEach(a => {
-    const href = a.getAttribute("href") || "";
-    let isActive;
-
-    if (current === "experience") {
-      isActive = href.endsWith("#experience");
-    } else {
-      isActive = href === currentPage;
-    }
-
-    a.classList.toggle("active", isActive);
-  });
-}
-
-if (navAnchors.length) {
-  window.addEventListener("scroll", updateActiveTab);
-  updateActiveTab();   // page load e-o ekbar cholbe
-}
-
-
-/* =========================================
-   3. Mobile hamburger menu
-   ========================================= */
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinksBox = document.querySelector(".nav-links");
-
-if (menuToggle && navLinksBox) {
-  menuToggle.addEventListener("click", () => {
-    menuToggle.classList.toggle("open");
-    navLinksBox.classList.toggle("show");
-  });
-
-  // kono tab e click korle menu bondho hoye jabe
-  navLinksBox.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      menuToggle.classList.remove("open");
-      navLinksBox.classList.remove("show");
+    pageSections.forEach(function (sec) {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
     });
-  });
-}
+
+    navAnchors.forEach(function (a) {
+      const href = a.getAttribute("href") || "";
+      const isActive = current === "experience"
+        ? href.endsWith("#experience")
+        : href === currentPage;
+      a.classList.toggle("active", isActive);
+    });
+  }
+
+  window.addEventListener("scroll", updateActiveTab);
+  updateActiveTab();
+})();
