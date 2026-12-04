@@ -75,8 +75,8 @@ if (navAnchors.length) {
 /* =========================================
    3. Mobile hamburger menu
    ========================================= */
-const menuToggle = document.getElementById("menuToggle");
-const navLinksBox = document.getElementById("navLinks");
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinksBox = document.querySelector(".nav-links");
 
 if (menuToggle && navLinksBox) {
   menuToggle.addEventListener("click", () => {
