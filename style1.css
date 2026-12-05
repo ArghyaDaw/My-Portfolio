@@ -895,3 +895,17 @@ section.experience {
     height: 16px;
   }
 }
+
+@media (max-width: 820px) {
+  .navbar .menu-toggle {
+    display: flex !important;
+  }
+
+  .navbar .nav-links {
+    display: none !important;
+  }
+
+  .navbar .nav-links.show {
+    display: flex !important;
+  }
+}
